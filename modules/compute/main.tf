@@ -23,7 +23,7 @@ resource "aws_security_group" "ec2_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = merge(var.tags, {
+  tags = merge(local.merged_tags, {
     Name = "${var.project_name}-ec2-sg-${var.environment}"
   })
 }
@@ -41,7 +41,7 @@ resource "aws_launch_template" "banking_service" {
 
   tag_specifications {
     resource_type = "instance"
-    tags = merge(var.tags, {
+    tags = merge(local.merged_tags, {
       Name = "${var.project_name}-instance-${var.environment}"
     })
   }
@@ -64,15 +64,4 @@ resource "aws_autoscaling_group" "banking_service" {
     value               = "${var.project_name}-asg-${var.environment}"
     propagate_at_launch = true
   }
-}
-
-# Outputs para que otros módulos consuman estos recursos
-output "security_group_id" {
-  description = "ID del security group creado"
-  value       = aws_security_group.ec2_sg.id
-}
-
-output "autoscaling_group_name" {
-  description = "Nombre del grupo de autoescalado"
-  value       = aws_autoscaling_group.banking_service.name
 }

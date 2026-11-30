@@ -5,13 +5,9 @@ locals {
   # Tags comunes para todos los recursos del módulo de cómputo
   # Centraliza la configuración de etiquetas para evitar duplicación en múltiples recursos
   common_tags = {
-    Environment = var.environment
-    Project     = var.project_name
-    Owner       = var.owner
-    ManagedBy   = "Terraform"
-    Module      = "compute"
+    Module = "compute"
   }
 
   # Tags adicionales que se fusionan con los tags personalizados
-  merged_tags = merge(local.common_tags, var.tags)
+  merged_tags = merge(var.tags, local.common_tags)
 }

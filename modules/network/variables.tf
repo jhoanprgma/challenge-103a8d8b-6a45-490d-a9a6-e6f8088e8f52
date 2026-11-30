@@ -4,6 +4,7 @@
 variable "project_name" {
   description = "Nombre del proyecto para taggear recursos"
   type        = string
+  default     = "digital-banking"
 }
 
 variable "environment" {

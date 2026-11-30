@@ -11,11 +11,6 @@ variable "environment" {
   type        = string
 }
 
-variable "owner" {
-  description = "Usuario o equipo responsable de los recursos"
-  type        = string
-}
-
 variable "vpc_id" {
   description = "ID de la VPC donde se crearán los recursos"
   type        = string

@@ -7,6 +7,12 @@ variable "project_name" {
   default     = "digital-banking"
 }
 
+variable "project_owner" {
+  description = "Propietario del proyecto para taggear recursos"
+  type        = string
+  default     = "equipo-devops"
+}
+
 variable "environment" {
   description = "Ambiente de despliegue (dev, staging, prod)"
   type        = string
@@ -65,7 +71,6 @@ variable "tags" {
   description = "Tags comunes para todos los recursos"
   type        = map(string)
   default = {
-    Terraform   = "true"
-    Environment = "dev"
+    Terraform = "true"
   }
 }
