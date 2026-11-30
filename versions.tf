@@ -22,6 +22,13 @@ locals {
 # Principio KISS: estructura simple y reutilizable
 module "example" {
   source = "./modules/network"
+
+  project_name          = var.project_name
+  environment           = var.environment
+  vpc_cidr              = var.vpc_cidr
+  public_subnet_cidrs   = var.public_subnet_cidrs
+  private_subnet_cidrs  = var.private_subnet_cidrs
+  tags                  = local.common_tags
 }
 
 # Referencias a elementos del lenguaje Terraform
