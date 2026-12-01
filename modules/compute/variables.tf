@@ -52,8 +52,24 @@ variable "key_name" {
   default     = null
 }
 
-variable "security_group_rules" {
-  description = "Reglas dinámicas para el security group"
+variable "security_group_egress_rules" {
+  description = "Reglas dinámicas para el egress security group"
+  type = list(object({
+    from_port   = number
+    to_port     = number
+    protocol    = string
+    cidr_blocks = list(string)
+  }))
+  default = [{
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }]
+}
+
+variable "security_group_ingress_rules" {
+  description = "Reglas dinámicas para el ingress security group"
   type = list(object({
     from_port   = number
     to_port     = number
