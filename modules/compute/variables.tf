@@ -9,6 +9,11 @@ variable "project_name" {
 variable "environment" {
   description = "Ambiente de despliegue (dev, staging, prod)"
   type        = string
+
+  validation {
+    condition     = trimspace(var.environment) != ""
+    error_message = "El ambiente de despliegue no puede estar vacío."
+  }
 }
 
 variable "vpc_id" {
@@ -16,7 +21,7 @@ variable "vpc_id" {
   type        = string
 }
 
-variable "public_subnet_ids" {
+variable "private_subnet_ids" {
   description = "IDs de las subnets públicas para el grupo de autoescalado"
   type        = list(string)
 }

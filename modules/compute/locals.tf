@@ -6,6 +6,8 @@ locals {
   # Centraliza la configuración de etiquetas para evitar duplicación en múltiples recursos
   common_tags = {
     Module = "compute"
+    Project     = var.project_name
+    Environment = var.environment
   }
 
   # Tags adicionales que se fusionan con los tags personalizados

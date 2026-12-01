@@ -42,6 +42,11 @@ resource "aws_launch_template" "banking_service" {
     security_groups             = [aws_security_group.ec2_sg.id]
   }
 
+  # Tags applied to the launch template resource itself
+  tags = merge(local.merged_tags, {
+    Name = "${var.project_name}-lt-${var.environment}"
+  })
+
   tag_specifications {
     resource_type = "instance"
     tags = merge(local.merged_tags, {
@@ -55,16 +60,22 @@ resource "aws_autoscaling_group" "banking_service" {
   min_size            = var.min_size
   max_size            = var.max_size
   desired_capacity    = var.desired_capacity
-  vpc_zone_identifier = var.public_subnet_ids
+  vpc_zone_identifier = var.private_subnet_ids
 
   launch_template {
     id      = aws_launch_template.banking_service.id
     version = "$Latest"
   }
 
-  tag {
-    key                 = "Name"
-    value               = "${var.project_name}-asg-${var.environment}"
-    propagate_at_launch = true
+  dynamic "tag" {
+    for_each = merge(local.merged_tags, {
+      Name = "${var.project_name}-asg-${var.environment}"
+    })
+
+    content {
+      key                 = tag.key
+      value               = tag.value
+      propagate_at_launch = true
+    }
   }
 }

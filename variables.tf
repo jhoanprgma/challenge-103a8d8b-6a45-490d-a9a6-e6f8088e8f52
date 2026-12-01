@@ -10,7 +10,7 @@ variable "project_name" {
 variable "project_owner" {
   description = "Propietario del proyecto para taggear recursos"
   type        = string
-  default     = "equipo-devops"
+  default     = "devops-team"
 }
 
 variable "environment" {
@@ -65,6 +65,12 @@ variable "desired_capacity" {
   description = "Capacidad deseada del grupo de autoescalado"
   type        = number
   default     = 2
+}
+
+variable "availability_zones" {
+  description = "Lista de zonas de disponibilidad. Si está vacía, el módulo de red las consulta en la región."
+  type        = list(string)
+  default     = ["us-east-1a", "us-east-1b"]
 }
 
 variable "tags" {

@@ -27,6 +27,12 @@ variable "private_subnet_cidrs" {
   type        = list(string)
 }
 
+variable "availability_zones" {
+  description = "Lista de zonas de disponibilidad a usar. Si está vacía, se consultan las zonas disponibles en la región."
+  type        = list(string)
+  default     = []
+}
+
 variable "tags" {
   description = "Tags comunes para todos los recursos"
   type        = map(string)

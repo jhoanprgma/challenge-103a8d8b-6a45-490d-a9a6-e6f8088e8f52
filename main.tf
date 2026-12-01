@@ -16,9 +16,7 @@ terraform {
 locals {
   common_tags = {
     Owner       = var.project_owner
-    Project     = var.project_name
     ManagedBy   = "Terraform"
-    Environment = var.environment
   }
 
   tags = merge(local.common_tags, var.tags)
@@ -38,6 +36,7 @@ module "network_main" {
   vpc_cidr             = var.vpc_cidr
   public_subnet_cidrs  = var.public_subnet_cidrs
   private_subnet_cidrs = var.private_subnet_cidrs
+  availability_zones   = var.availability_zones
   tags                 = local.tags
 }
 
@@ -50,16 +49,16 @@ module "network_main" {
 module "compute" {
   source = "./modules/compute"
 
-  project_name      = var.project_name
-  environment       = var.environment
-  vpc_id            = module.network_main.vpc_id
-  public_subnet_ids = module.network_main.public_subnet_ids
-  instance_type     = var.instance_type
-  ami_id            = var.ami_id
-  min_size          = var.min_size
-  max_size          = var.max_size
-  desired_capacity  = var.desired_capacity
-  tags              = local.tags
+  project_name       = var.project_name
+  environment        = var.environment
+  vpc_id             = module.network_main.vpc_id
+  private_subnet_ids = module.network_main.private_subnet_ids
+  instance_type      = var.instance_type
+  ami_id             = var.ami_id
+  min_size           = var.min_size
+  max_size           = var.max_size
+  desired_capacity   = var.desired_capacity
+  tags               = local.tags
 }
 
 # ============================================
